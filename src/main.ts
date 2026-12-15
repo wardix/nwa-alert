@@ -17,8 +17,9 @@ const ignoredLabels = JSON.parse(IGNORED_LABELS)
 
 const sendMessage = async (messageData: {
   to: string
-  body: string
+  type: string
   text: string
+  priority: string
 }) => {
   try {
     const response = await axios.post(MESSENGER_API_URL, messageData, {
@@ -79,8 +80,9 @@ const alertRoute = async (fastify: FastifyInstance) => {
     }
     const messageData = {
       to: id,
-      body: 'text',
+      type: 'text',
       text: titleMessage.join('') + '\n' + bodyMessage.join('\n'),
+      priority: 'bulk',
     }
     sendMessage(messageData)
     reply.send('OK')
